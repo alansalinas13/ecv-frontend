@@ -1,3 +1,4 @@
+import {evaluationNotice} from '../components/evaluations/evaluationCopy'
 import {useEffect, useState} from 'react'
 import api from '../api/axios'
 import AppLayout from '../components/layout/AppLayout'
@@ -102,15 +103,17 @@ export default function Evaluation() {
       <AppLayout>
           <div className="space-y-6">
               <div>
-                  <h1 className="text-2xl font-bold text-slate-800">Autoevaluación cardiovascular</h1>
+                  <h1 className="text-2xl font-bold text-slate-800">Puntaje orientativo de factores cardiovasculares declarados</h1>
                   <p className="text-slate-600 mt-1">
-                      Completa el formulario para obtener una evaluación orientativa de riesgo.
+                      Completa el formulario con los factores que querés registrar.
                   </p>
               </div>
 
               <div className="bg-blue-50 border border-blue-200 text-blue-800 rounded-xl p-4 text-sm">
-                  Esta evaluación es orientativa y no reemplaza el diagnóstico de un profesional de la salud.
+                  {evaluationNotice}
               </div>
+
+              <p className="text-sm text-slate-600">En este prototipo académico se guardan tu edad y los factores que declarás para calcular el puntaje y mostrarte tu historial. La edad y las opciones marcadas se envían al servicio local de IA para elaborar un resumen educativo. Usá datos ficticios durante las pruebas académicas.</p>
 
               <div className="bg-white rounded-xl shadow-md p-6">
                   <h2 className="text-lg font-semibold mb-4">Formulario de evaluación</h2>
@@ -206,6 +209,7 @@ export default function Evaluation() {
 
               <div className="space-y-4">
                   <h2 className="text-xl font-semibold text-slate-800">Historial de evaluaciones</h2>
+                  <p className="text-sm text-slate-600">{evaluationNotice}</p>
 
                   {loading ? (
                     <div className="bg-white rounded-xl shadow-md p-6">

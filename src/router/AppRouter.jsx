@@ -19,8 +19,8 @@ import Assistant from '../pages/Assistant'
 function GuestRoute({children}) {
     const {isAuthenticated, loading} = useAuth()
 
-    {
-        loading && <Loader/>
+    if (loading) {
+        return <Loader/>
     }
 
     if (isAuthenticated) {
@@ -86,15 +86,6 @@ export default function AppRouter() {
                 element={
                     <ProtectedRoute>
                         <Forum/>
-                    </ProtectedRoute>
-                }
-              />
-
-              <Route
-                path="/evaluation"
-                element={
-                    <ProtectedRoute>
-                        <Evaluation/>
                     </ProtectedRoute>
                 }
               />

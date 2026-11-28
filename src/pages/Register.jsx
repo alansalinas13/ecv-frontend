@@ -47,6 +47,8 @@ export default function Register() {
           <div className="bg-white shadow-md rounded-xl p-8 max-w-md w-full">
               <h1 className="text-2xl font-bold mb-6">Registro</h1>
 
+              <p className="mb-4 text-sm text-slate-600">Este prototipo académico solicita nombre, correo, contraseña y teléfono opcional para gestionar tu cuenta. Si solicitás una cita, el doctor asignado recibe un aviso con la fecha y hora y puede consultar tu nombre, correo y teléfono en el sistema. La autoevaluación y el asistente brindan orientación educativa. Usá datos ficticios durante las pruebas académicas.</p>
+
               <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
                       <label className="block mb-1 text-sm">Nombre</label>

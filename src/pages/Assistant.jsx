@@ -61,7 +61,7 @@ export default function Assistant() {
 
               <Alert
                 type="info"
-                message="Este asistente brinda orientación general y no reemplaza la consulta médica profesional."
+                message="Este asistente brinda orientación general y no reemplaza la atención médica. Ante síntomas graves, buscá atención médica inmediata. Durante las pruebas académicas, usá consultas ficticias sin datos identificatorios."
               />
 
               <div className="bg-white rounded-xl shadow-md p-6">
@@ -74,6 +74,7 @@ export default function Assistant() {
                             value={message}
                             onChange={(e) => setMessage(e.target.value)}
                             rows={4}
+                            maxLength={2000}
                             placeholder="Ej: ¿Qué hábitos ayudan a prevenir problemas cardiovasculares?"
                             className="w-full border rounded-lg px-3 py-2"
                             required

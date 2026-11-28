@@ -5,8 +5,8 @@ import Loader from "../ui/Loader.jsx";
 export default function RoleRoute({allowedRoles, children}) {
     const {user, loading, isAuthenticated} = useAuth()
 
-    {
-        loading && <Loader/>
+    if (loading) {
+        return <Loader/>
     }
 
     if (!isAuthenticated) {

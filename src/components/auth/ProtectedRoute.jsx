@@ -5,8 +5,8 @@ import Loader from "../ui/Loader.jsx";
 export default function ProtectedRoute({children}) {
     const {isAuthenticated, loading} = useAuth()
 
-    {
-        loading && <Loader/>
+    if (loading) {
+        return <Loader/>
     }
 
     if (!isAuthenticated) {

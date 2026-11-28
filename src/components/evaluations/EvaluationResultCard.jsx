@@ -1,14 +1,4 @@
-const riskStyles = {
-    low: 'bg-green-100 text-green-700',
-    medium: 'bg-yellow-100 text-yellow-700',
-    high: 'bg-red-100 text-red-700',
-}
-
-const riskLabels = {
-    low: 'Bajo',
-    medium: 'Medio',
-    high: 'Alto',
-}
+import {evaluationNotice, scoreLabels} from './evaluationCopy'
 
 export default function EvaluationResultCard({evaluation, score}) {
     return (
@@ -19,13 +9,13 @@ export default function EvaluationResultCard({evaluation, score}) {
               </h2>
 
               <span
-                className={`text-sm font-medium px-3 py-1 rounded-full ${
-                  riskStyles[evaluation.risk_level] || 'bg-slate-100 text-slate-700'
-                }`}
+                className="text-sm font-medium px-3 py-1 rounded-full bg-slate-100 text-slate-700"
               >
-          Riesgo {riskLabels[evaluation.risk_level] || evaluation.risk_level}
+          {scoreLabels[evaluation.risk_level] || 'Categoría sin datos'}
         </span>
           </div>
+
+          <p className="text-sm text-slate-600">{evaluationNotice}</p>
 
           <div className="grid md:grid-cols-2 gap-4 text-sm text-slate-700">
               <div>
@@ -52,7 +42,7 @@ export default function EvaluationResultCard({evaluation, score}) {
               </div>
               {evaluation.ai_summary && (
                 <div>
-                    <h3 className="font-semibold text-slate-800 mb-2">Resumen inteligente</h3>
+                    <h3 className="font-semibold text-slate-800 mb-2">Resumen educativo generado por IA</h3>
                     <div className="bg-slate-50 border border-slate-200 rounded-lg p-4">
                         <p className="text-slate-700 whitespace-pre-line leading-7">
                             {evaluation.ai_summary}
