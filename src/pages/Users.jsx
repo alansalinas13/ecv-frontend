@@ -6,7 +6,7 @@ import UserCard from '../components/users/UserCard'
 import Alert from '../components/ui/Alert'
 import Loader from '../components/ui/Loader'
 import Confirm from '../components/ui/Confirm'
-import {useAuth} from '../context/AuthContext'
+import {useAuth} from '../context/useAuth'
 
 export default function Users() {
     const {user: currentUser} = useAuth()

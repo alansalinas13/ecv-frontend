@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react'
+import {useState} from 'react'
 
 const initialState = {
     city_id: '',
@@ -16,22 +16,20 @@ export default function HospitalForm({
     onCancel = null,
     cities = [],
 }) {
-    const [form, setForm] = useState(initialState)
+    const [source, setSource] = useState(initialValues)
+    const getForm = () => initialValues ? {
+        city_id: initialValues.city_id ?? '',
+        name: initialValues.name ?? '',
+        address: initialValues.address ?? '',
+        lat: initialValues.lat ?? '',
+        lng: initialValues.lng ?? '',
+    } : initialState
+    const [form, setForm] = useState(getForm)
 
-    useEffect(() => {
-        if (initialValues) {
-            setForm({
-                city_id: initialValues.city_id ?? '',
-                name: initialValues.name ?? '',
-                address: initialValues.address ?? '',
-                lat: initialValues.lat ?? '',
-                lng: initialValues.lng ?? '',
-            })
-        }
-        else {
-            setForm(initialState)
-        }
-    }, [initialValues])
+    if (source !== initialValues) {
+        setSource(initialValues)
+        setForm(getForm())
+    }
 
     const handleChange = (e) => {
         const {name, value} = e.target

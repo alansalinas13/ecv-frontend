@@ -1,8 +1,8 @@
-import {createContext, useContext, useEffect, useMemo, useState} from 'react'
+import {useEffect, useMemo, useState} from 'react'
 import api from '../api/axios'
 import {clearAuth, getToken, getUser, setToken, setUser} from '../utils/auth'
 
-const AuthContext = createContext(null)
+import {AuthContext} from './useAuth'
 
 export function AuthProvider({children}) {
     const [token, setTokenState] = useState(getToken())
@@ -90,14 +90,4 @@ export function AuthProvider({children}) {
     )
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
-}
-
-export function useAuth() {
-    const context = useContext(AuthContext)
-
-    if (!context) {
-        throw new Error('useAuth debe usarse dentro de AuthProvider')
-    }
-
-    return context
 }

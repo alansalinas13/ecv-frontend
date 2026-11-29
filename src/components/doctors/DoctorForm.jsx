@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 
 const initialState = {
     user_id: '',
@@ -22,24 +22,23 @@ export default function DoctorForm({
     hospitals = [],
     showUserSelect = true,
 }) {
-    const [form, setForm] = useState(initialState)
+    const [source, setSource] = useState(initialValues)
+    const getForm = () => initialValues ? {
+        user_id: initialValues.user_id ?? '',
+        city_id: initialValues.city_id ?? '',
+        hospital_id: initialValues.hospital_id ?? '',
+        specialty: initialValues.specialty ?? '',
+        phone: initialValues.phone ?? '',
+        description: initialValues.description ?? '',
+        start_time: initialValues.start_time ?? '',
+        end_time: initialValues.end_time ?? '',
+    } : initialState
+    const [form, setForm] = useState(getForm)
 
-    useEffect(() => {
-        if (initialValues) {
-            setForm({
-                user_id: initialValues.user_id ?? '',
-                city_id: initialValues.city_id ?? '',
-                hospital_id: initialValues.hospital_id ?? '',
-                specialty: initialValues.specialty ?? '',
-                phone: initialValues.phone ?? '',
-                description: initialValues.description ?? '',
-                start_time: initialValues.start_time ?? '',
-                end_time: initialValues.end_time ?? '',
-            })
-        } else {
-            setForm(initialState)
-        }
-    }, [initialValues])
+    if (source !== initialValues) {
+        setSource(initialValues)
+        setForm(getForm())
+    }
 
     const filteredHospitals = useMemo(() => {
         if (!form.city_id) return hospitals

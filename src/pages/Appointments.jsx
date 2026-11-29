@@ -2,7 +2,7 @@ import {useEffect, useMemo, useState} from 'react'
 import api from '../api/axios'
 import AppLayout from '../components/layout/AppLayout'
 import AppointmentCard from '../components/appointments/AppointmentCard'
-import {useAuth} from '../context/AuthContext'
+import {useAuth} from '../context/useAuth'
 import Alert from '../components/ui/Alert'
 import Loader from '../components/ui/Loader'
 

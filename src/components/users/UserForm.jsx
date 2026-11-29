@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react'
+import {useState} from 'react'
 
 const initialState = {
     name: '',
@@ -22,23 +22,21 @@ export default function UserForm({
     submitLabel = 'Guardar usuario',
     onCancel = null,
 }) {
-    const [form, setForm] = useState(initialState)
+    const [source, setSource] = useState(initialValues)
+    const getForm = () => initialValues ? {
+        name: initialValues.name ?? '',
+        email: initialValues.email ?? '',
+        role: String(initialValues.role ?? '3'),
+        password: '',
+        password_confirmation: '',
+        phone: initialValues.phone ?? '',
+    } : initialState
+    const [form, setForm] = useState(getForm)
 
-    useEffect(() => {
-        if (initialValues) {
-            setForm({
-                name: initialValues.name ?? '',
-                email: initialValues.email ?? '',
-                role: String(initialValues.role ?? '3'),
-                password: '',
-                password_confirmation: '',
-                phone: initialValues.phone ?? '',
-            })
-        }
-        else {
-            setForm(initialState)
-        }
-    }, [initialValues])
+    if (source !== initialValues) {
+        setSource(initialValues)
+        setForm(getForm())
+    }
 
     const handleChange = (e) => {
         const {name, value} = e.target

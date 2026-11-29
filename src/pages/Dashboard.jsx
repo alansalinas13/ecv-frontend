@@ -1,5 +1,5 @@
 import AppLayout from '../components/layout/AppLayout'
-import {useAuth} from '../context/AuthContext'
+import {useAuth} from '../context/useAuth'
 
 const roleLabels = {
     1: 'Administrador',

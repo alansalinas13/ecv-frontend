@@ -1,9 +1,9 @@
-import {useEffect, useState} from 'react'
+import {useCallback, useEffect, useState} from 'react'
 import {Link, useParams} from 'react-router-dom'
 import api from '../api/axios'
 import AppLayout from '../components/layout/AppLayout'
 import PostCard from '../components/forum/PostCard'
-import {useAuth} from '../context/AuthContext'
+import {useAuth} from '../context/useAuth'
 import Alert from '../components/ui/Alert'
 import Loader from '../components/ui/Loader'
 import Confirm from '../components/ui/Confirm'
@@ -23,7 +23,7 @@ export default function ForumDetail() {
     const [confirmType, setConfirmType] = useState(null)
     const [selectedId, setSelectedId] = useState(null)
 
-    const fetchPost = async () => {
+    const fetchPost = useCallback(async () => {
         try {
             setError('')
             const response = await api.get(`/posts/${id}`)
@@ -32,7 +32,7 @@ export default function ForumDetail() {
         catch (err) {
             setError(err.response?.data?.message || 'No se pudo cargar el post')
         }
-    }
+    }, [id])
 
     useEffect(() => {
         const init = async () => {
@@ -46,7 +46,7 @@ export default function ForumDetail() {
         }
 
         init()
-    }, [id])
+    }, [fetchPost])
 
     const handleUpdatePost = async (postId, data) => {
         setSubmittingPost(true)
@@ -58,7 +58,7 @@ export default function ForumDetail() {
             setSuccess('Post actualizado correctamente')
             await fetchPost()
         }
-        catch (err) {
+        catch {
             setError('No se pudo actualizar el post')
         }
         finally {
@@ -107,7 +107,7 @@ export default function ForumDetail() {
 
             closeConfirm()
         }
-        catch (err) {
+        catch {
             setError('No se pudo realizar la acción')
             closeConfirm()
         }

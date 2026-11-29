@@ -6,7 +6,7 @@ import DoctorForm from '../components/doctors/DoctorForm'
 import Alert from '../components/ui/Alert'
 import Loader from '../components/ui/Loader'
 import Confirm from '../components/ui/Confirm'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/useAuth'
 
 export default function Doctors() {
     const { user } = useAuth()

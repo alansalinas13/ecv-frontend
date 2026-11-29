@@ -1,6 +1,6 @@
 import {BrowserRouter, Navigate, Routes, Route} from 'react-router-dom'
 import ProtectedRoute from '../components/auth/ProtectedRoute'
-import {useAuth} from '../context/AuthContext'
+import {useAuth} from '../context/useAuth'
 import Home from '../pages/Home'
 import Login from '../pages/Login'
 import Register from '../pages/Register'
