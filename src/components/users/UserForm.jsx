@@ -1,4 +1,4 @@
-import {useState} from 'react'
+import {useId, useState} from 'react'
 
 const initialState = {
     name: '',
@@ -22,6 +22,7 @@ export default function UserForm({
     submitLabel = 'Guardar usuario',
     onCancel = null,
 }) {
+    const formId = useId()
     const [source, setSource] = useState(initialValues)
     const getForm = () => initialValues ? {
         name: initialValues.name ?? '',
@@ -56,10 +57,11 @@ export default function UserForm({
     return (
       <form onSubmit={handleSubmit} className="grid md:grid-cols-2 gap-4">
           <div>
-              <label className="block mb-1 text-sm font-medium text-slate-700">
+              <label htmlFor={formId + '-name'} className="block mb-1 text-sm font-medium text-slate-700">
                   Nombre
               </label>
               <input
+                id={formId + '-name'}
                 type="text"
                 name="name"
                 value={form.name}
@@ -70,10 +72,11 @@ export default function UserForm({
           </div>
 
           <div>
-              <label className="block mb-1 text-sm font-medium text-slate-700">
+              <label htmlFor={formId + '-email'} className="block mb-1 text-sm font-medium text-slate-700">
                   Correo
               </label>
               <input
+                id={formId + '-email'}
                 type="email"
                 name="email"
                 value={form.email}
@@ -84,10 +87,11 @@ export default function UserForm({
           </div>
 
           <div>
-              <label className="block mb-1 text-sm font-medium text-slate-700">
+              <label htmlFor={formId + '-phone'} className="block mb-1 text-sm font-medium text-slate-700">
                   Teléfono
               </label>
               <input
+                id={formId + '-phone'}
                 type="text"
                 name="phone"
                 value={form.phone}
@@ -97,10 +101,11 @@ export default function UserForm({
           </div>
 
           <div className="md:col-span-2">
-              <label className="block mb-1 text-sm font-medium text-slate-700">
+              <label htmlFor={formId + '-role'} className="block mb-1 text-sm font-medium text-slate-700">
                   Rol
               </label>
               <select
+                id={formId + '-role'}
                 name="role"
                 value={form.role}
                 onChange={handleChange}
@@ -116,10 +121,11 @@ export default function UserForm({
           </div>
 
           <div>
-              <label className="block mb-1 text-sm font-medium text-slate-700">
+              <label htmlFor={formId + '-password'} className="block mb-1 text-sm font-medium text-slate-700">
                   {isEditing ? 'Nueva contraseña (opcional)' : 'Contraseña'}
               </label>
               <input
+                id={formId + '-password'}
                 type="password"
                 name="password"
                 value={form.password}
@@ -130,10 +136,11 @@ export default function UserForm({
           </div>
 
           <div>
-              <label className="block mb-1 text-sm font-medium text-slate-700">
+              <label htmlFor={formId + '-password-confirmation'} className="block mb-1 text-sm font-medium text-slate-700">
                   {isEditing ? 'Confirmar nueva contraseña' : 'Confirmar contraseña'}
               </label>
               <input
+                id={formId + '-password-confirmation'}
                 type="password"
                 name="password_confirmation"
                 value={form.password_confirmation}

@@ -147,10 +147,11 @@ export default function Appointments() {
 
                     <form onSubmit={handleCreateAppointment} className="grid md:grid-cols-2 gap-4">
                         <div>
-                            <label className="block mb-1 text-sm font-medium text-slate-700">
+                            <label htmlFor="appointment-doctor" className="block mb-1 text-sm font-medium text-slate-700">
                                 Doctor
                             </label>
                             <select
+                              id="appointment-doctor"
                               name="doctor_id"
                               value={form.doctor_id}
                               onChange={handleChange}
@@ -167,10 +168,11 @@ export default function Appointments() {
                         </div>
 
                         <div>
-                            <label className="block mb-1 text-sm font-medium text-slate-700">
+                            <label htmlFor="appointment-date" className="block mb-1 text-sm font-medium text-slate-700">
                                 Fecha y hora
                             </label>
                             <input
+                              id="appointment-date"
                               type="datetime-local"
                               name="appointment_date"
                               value={form.appointment_date}

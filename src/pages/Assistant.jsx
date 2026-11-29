@@ -67,10 +67,11 @@ export default function Assistant() {
               <div className="bg-white rounded-xl shadow-md p-6">
                   <form onSubmit={handleSubmit} className="space-y-4">
                       <div>
-                          <label className="block mb-2 text-sm font-medium text-slate-700">
+                          <label htmlFor="assistant-query" className="block mb-2 text-sm font-medium text-slate-700">
                               Escribe tu consulta
                           </label>
                           <textarea
+                            id="assistant-query"
                             value={message}
                             onChange={(e) => setMessage(e.target.value)}
                             rows={4}

@@ -120,10 +120,11 @@ export default function Evaluation() {
 
                   <form onSubmit={handleSubmit} className="grid md:grid-cols-2 gap-4">
                       <div className="md:col-span-2">
-                          <label className="block mb-1 text-sm font-medium text-slate-700">
+                          <label htmlFor="evaluation-age" className="block mb-1 text-sm font-medium text-slate-700">
                               Edad
                           </label>
                           <input
+                            id="evaluation-age"
                             type="number"
                             name="age"
                             value={form.age}
