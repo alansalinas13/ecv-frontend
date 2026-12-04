@@ -225,8 +225,7 @@ export default function Doctors() {
 
     const canEditDoctor = (doctor) => {
         if (isAdmin) return true
-        if (isDoctor && doctor.user_id === user?.id) return true
-        return false
+        return isDoctor && doctor.user_id === user?.id;
     }
 
     const canDeleteDoctor = () => isAdmin
