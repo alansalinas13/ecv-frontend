@@ -170,6 +170,7 @@ export default function Doctors() {
                 description: data.description,
                 start_time: data.start_time,
                 end_time: data.end_time,
+                available_days: data.available_days,
             })
 
             setSuccess('Doctor actualizado correctamente')

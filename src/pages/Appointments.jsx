@@ -5,6 +5,7 @@ import AppointmentCard from '../components/appointments/AppointmentCard'
 import {useAuth} from '../context/useAuth'
 import Alert from '../components/ui/Alert'
 import Loader from '../components/ui/Loader'
+import {formatAvailableDays} from '../utils/doctorAvailability'
 
 export default function Appointments() {
     const {user} = useAuth()
@@ -26,6 +27,7 @@ export default function Appointments() {
 
     const isUser = user?.role === 3
     const isDoctor = user?.role === 2
+    const selectedDoctor = doctors.find((doctor) => String(doctor.id) === form.doctor_id)
 
     const fetchAppointments = async () => {
         try {
@@ -165,6 +167,11 @@ export default function Appointments() {
                                   </option>
                                 ))}
                             </select>
+                            {selectedDoctor && (
+                              <p className="mt-2 text-sm text-slate-600">
+                                  Días de atención: {formatAvailableDays(selectedDoctor.available_days)}
+                              </p>
+                            )}
                         </div>
 
                         <div>

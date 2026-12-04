@@ -1,3 +1,5 @@
+import { formatAvailableDays } from '../../utils/doctorAvailability'
+
 export default function DoctorCard({
     doctor,
     canEdit = false,
@@ -45,6 +47,11 @@ export default function DoctorCard({
               ? `${doctor.start_time} a ${doctor.end_time}`
               : 'No definido'}
           </span>
+              </div>
+
+              <div>
+                  <span className="font-medium text-slate-700">Días de atención: </span>
+                  <span className="text-slate-600">{formatAvailableDays(doctor.available_days)}</span>
               </div>
 
               <div>

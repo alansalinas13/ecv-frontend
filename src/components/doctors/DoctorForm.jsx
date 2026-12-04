@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { weekDays } from '../../utils/doctorAvailability'
 
 const initialState = {
     user_id: '',
@@ -9,6 +10,7 @@ const initialState = {
     description: '',
     start_time: '',
     end_time: '',
+    available_days: weekDays.map(([day]) => day),
 }
 
 export default function DoctorForm({
@@ -30,8 +32,9 @@ export default function DoctorForm({
         specialty: initialValues.specialty ?? '',
         phone: initialValues.phone ?? '',
         description: initialValues.description ?? '',
-        start_time: initialValues.start_time ?? '',
-        end_time: initialValues.end_time ?? '',
+        start_time: initialValues.start_time?.slice(0, 5) ?? '',
+        end_time: initialValues.end_time?.slice(0, 5) ?? '',
+        available_days: initialValues.available_days ?? initialState.available_days,
     } : initialState
     const [form, setForm] = useState(getForm)
 
@@ -64,7 +67,17 @@ export default function DoctorForm({
 
     const handleSubmit = (e) => {
         e.preventDefault()
+        if (form.available_days.length === 0) return
         onSubmit(form, () => setForm(initialState))
+    }
+
+    const toggleDay = (day, checked) => {
+        setForm((prev) => ({
+            ...prev,
+            available_days: checked
+              ? [...prev.available_days, day]
+              : prev.available_days.filter((selected) => selected !== day),
+        }))
     }
 
     return (
@@ -186,6 +199,25 @@ export default function DoctorForm({
               />
           </div>
 
+          <fieldset className="md:col-span-2" aria-describedby="doctor-days-help">
+              <legend className="mb-2 text-sm font-medium text-slate-700">Días de atención</legend>
+              <div className="flex flex-wrap gap-x-4 gap-y-2">
+                  {weekDays.map(([day, label]) => (
+                    <label key={day} className="flex items-center gap-2 text-sm capitalize">
+                        <input
+                          type="checkbox"
+                          checked={form.available_days.includes(day)}
+                          onChange={(e) => toggleDay(day, e.target.checked)}
+                        />
+                        {label}
+                    </label>
+                  ))}
+              </div>
+              <p id="doctor-days-help" className="mt-2 text-sm text-slate-600">
+                  Selecciona al menos un día. El mismo horario se aplica a todos los días seleccionados.
+              </p>
+          </fieldset>
+
           <div className="md:col-span-2">
               <label className="block mb-1 text-sm font-medium text-slate-700">
                   Descripción
@@ -202,7 +234,7 @@ export default function DoctorForm({
           <div className="md:col-span-2 flex flex-wrap gap-2">
               <button
                 type="submit"
-                disabled={submitting}
+                disabled={submitting || form.available_days.length === 0}
                 className="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-lg disabled:opacity-50"
               >
                   {submitting ? 'Guardando...' : submitLabel}
