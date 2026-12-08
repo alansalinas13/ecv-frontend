@@ -182,16 +182,18 @@ export default function Appointments() {
                 <div className="bg-white rounded-xl shadow-md p-6">
                     <h2 className="text-lg font-semibold mb-4">Agendar nueva cita</h2>
 
-                    <form onSubmit={(event) => {
-                        event.preventDefault()
-                        createAppointment(form)
-                    }} className="grid md:grid-cols-2 gap-4">
+                    <section aria-labelledby="appointment-filters-heading"
+                             className="mb-6 grid gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4">
+                        <div>
+                            <h3 id="appointment-filters-heading" className="font-semibold text-slate-800">Filtros opcionales</h3>
+                            <p className="mt-1 text-sm text-slate-600">Usá estos filtros para acotar la lista de doctores.</p>
+                        </div>
                         <div>
                             <label htmlFor="appointment-hospital" className="block mb-1 text-sm font-medium text-slate-700">
                                 Hospital
                             </label>
                             <select id="appointment-hospital" name="hospital" value={doctorFilters.hospital}
-                                    onChange={handleDoctorFilterChange} className="w-full border rounded-lg px-3 py-2">
+                                    onChange={handleDoctorFilterChange} className="w-full rounded-lg border bg-white px-3 py-2">
                                 <option value="">Todos los hospitales</option>
                                 {hospitals.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
                             </select>
@@ -203,17 +205,23 @@ export default function Appointments() {
                                 <label className="min-w-0 text-sm text-slate-600">
                                     Desde
                                     <input type="time" name="from" value={doctorFilters.from}
-                                           onChange={handleDoctorFilterChange} className="block w-full min-w-0 border rounded-lg px-2 py-2"/>
+                                           onChange={handleDoctorFilterChange} className="block w-full min-w-0 rounded-lg border bg-white px-2 py-2"/>
                                 </label>
                                 <label className="min-w-0 text-sm text-slate-600">
                                     Hasta
                                     <input type="time" name="to" value={doctorFilters.to}
-                                           onChange={handleDoctorFilterChange} className="block w-full min-w-0 border rounded-lg px-2 py-2"/>
+                                           onChange={handleDoctorFilterChange} className="block w-full min-w-0 rounded-lg border bg-white px-2 py-2"/>
                                 </label>
                             </div>
                             {invalidRange && <p role="alert" className="mt-2 text-sm text-red-700">La hora Hasta debe ser igual o posterior a Desde.</p>}
                         </fieldset>
+                    </section>
 
+                    <form aria-labelledby="appointment-details-heading" onSubmit={(event) => {
+                        event.preventDefault()
+                        createAppointment(form)
+                    }} className="grid md:grid-cols-2 gap-4">
+                        <h3 id="appointment-details-heading" className="font-semibold text-slate-800 md:col-span-2">Datos de la cita</h3>
                         <div>
                             <label htmlFor="appointment-doctor" className="block mb-1 text-sm font-medium text-slate-700">
                                 Doctor
@@ -246,7 +254,7 @@ export default function Appointments() {
 
                         <div>
                             <label htmlFor="appointment-date" className="block mb-1 text-sm font-medium text-slate-700">
-                                Fecha y hora
+                                Fecha y hora de la cita
                             </label>
                             <input
                               id="appointment-date"
