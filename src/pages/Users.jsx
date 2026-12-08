@@ -8,6 +8,11 @@ import Loader from '../components/ui/Loader'
 import Confirm from '../components/ui/Confirm'
 import {useAuth} from '../context/useAuth'
 
+async function loadDisablePreview(user) {
+    const {data} = await api.get(`/users/${user.id}/disable-preview`)
+    return {...user, ...data}
+}
+
 export default function Users() {
     const {user: currentUser} = useAuth()
 
@@ -129,26 +134,60 @@ export default function Users() {
         }
     }
 
+    const openStatusConfirmation = async (user) => {
+        if (!user.is_enabled) {
+            setStatusTarget(user)
+            return
+        }
+
+        setSubmitting(true)
+        setError('')
+        setSuccess('')
+        try {
+            setStatusTarget(await loadDisablePreview(user))
+        }
+        catch (err) {
+            setError(err.response?.data?.message || 'No se pudieron consultar las citas del usuario')
+        }
+        finally {
+            setSubmitting(false)
+        }
+    }
+
     const confirmStatusChange = async () => {
         if (!statusTarget || submitting) {
             return
         }
 
-        const {id, is_enabled} = statusTarget
+        const {id, is_enabled, review} = statusTarget
         setStatusTarget(null)
         setSubmitting(true)
         setError('')
         setSuccess('')
 
         try {
-            const {data} = await api.patch(`/users/${id}/status`, {is_enabled: !is_enabled})
+            const {data} = await api.patch(`/users/${id}/status`, {
+                is_enabled: !is_enabled,
+                appointment_review: review,
+            })
             setUsers((items) => items.map((user) =>
                 user.id === id ? {...user, is_enabled: data.user.is_enabled} : user
             ))
             setSuccess(data.message)
+            if (data.failed_notifications > 0) {
+                setError('No se pudo enviar el aviso a todos los doctores. Revisa las citas en la agenda para avisarles.')
+            }
         }
         catch (err) {
             setError(err.response?.data?.message || 'No se pudo cambiar el estado del usuario')
+            if (err.response?.status === 409) {
+                try {
+                    setStatusTarget({...await loadDisablePreview(statusTarget), refreshRequired: true})
+                }
+                catch {
+                    setError('No se pudo actualizar la lista de citas. Vuelve a abrir el aviso para revisarlas.')
+                }
+            }
         }
         finally {
             setSubmitting(false)
@@ -230,7 +269,7 @@ export default function Users() {
                         key={user.id}
                         user={user}
                         onEdit={setEditingUser}
-                        onChangeStatus={setStatusTarget}
+                        onChangeStatus={openStatusConfirmation}
                         isOwnAccount={currentUser?.id === user.id}
                         submitting={submitting}
                       />
@@ -245,7 +284,29 @@ export default function Users() {
                     : `¿Volver a habilitar la cuenta de ${statusTarget.name}?`}
                   onConfirm={confirmStatusChange}
                   onCancel={() => setStatusTarget(null)}
-                />
+                  confirmLabel={statusTarget.is_enabled ? 'Deshabilitar cuenta' : 'Habilitar cuenta'}
+                >
+                    {statusTarget.refreshRequired && (
+                      <p className="text-sm text-amber-800">Las citas cambiaron. Revisa la información actualizada.</p>
+                    )}
+                    {statusTarget.is_enabled && (
+                      statusTarget.appointments.length > 0 ? (
+                        <div className="rounded-lg bg-amber-50 p-3 text-sm text-amber-950">
+                            <p className="font-semibold">El usuario tiene citas agendadas</p>
+                            <ul className="my-2 list-disc space-y-1 pl-5">
+                                {statusTarget.appointments.map((appointment) => (
+                                  <li key={appointment.id}>
+                                      Cita #{appointment.id} · {new Date(appointment.appointment_date.replace(' ', 'T')).toLocaleString()} · {appointment.status === 'confirmed' ? 'Confirmada' : 'Pendiente'} · {appointment.doctor_name || 'Doctor no disponible'}
+                                  </li>
+                                ))}
+                            </ul>
+                            <p>Si continúas, las citas seguirán agendadas y se enviará un correo a los doctores asignados.</p>
+                        </div>
+                      ) : (
+                        <p className="text-sm text-slate-600">El usuario no tiene citas próximas pendientes ni confirmadas.</p>
+                      )
+                    )}
+                </Confirm>
               )}
           </div>
       </AppLayout>
