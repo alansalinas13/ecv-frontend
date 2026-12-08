@@ -13,8 +13,9 @@ const roleStyles = {
 export default function UserCard({
     user,
     onEdit,
-    onDelete,
-    disableDelete = false,
+    onChangeStatus,
+    isOwnAccount,
+    submitting,
 }) {
     return (
       <div className="bg-white rounded-xl shadow-md p-5 border border-slate-200">
@@ -24,9 +25,13 @@ export default function UserCard({
                       {user.name}
                   </h2>
 
-                  <div
-                    className={`inline-block text-xs font-medium px-2 py-1 rounded-full mt-2 ${roleStyles[user.role] || roleStyles[3]}`}>
-                      {roleLabels[user.role] || 'Sin rol'}
+                  <div className="flex flex-wrap gap-2 mt-2">
+                      <span className={`text-xs font-medium px-2 py-1 rounded-full ${roleStyles[user.role] || roleStyles[3]}`}>
+                          {roleLabels[user.role] || 'Sin rol'}
+                      </span>
+                      <span className={`text-xs font-medium px-2 py-1 rounded-full ${user.is_enabled ? 'bg-green-100 text-green-800' : 'bg-slate-100 text-slate-700'}`}>
+                          {user.is_enabled ? 'Habilitado' : 'Deshabilitado'}
+                      </span>
                   </div>
               </div>
 
@@ -47,17 +52,17 @@ export default function UserCard({
 
                   <button
                     type="button"
-                    disabled={disableDelete}
-                    onClick={() => onDelete(user.id)}
-                    className="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-lg text-sm disabled:opacity-50"
+                    disabled={isOwnAccount || submitting}
+                    onClick={() => onChangeStatus(user)}
+                    className={`text-white px-3 py-2 rounded-lg text-sm disabled:opacity-50 ${user.is_enabled ? 'bg-red-600 hover:bg-red-700' : 'bg-green-700 hover:bg-green-800'}`}
                   >
-                      Eliminar
+                      {user.is_enabled ? 'Deshabilitar' : 'Habilitar'}
                   </button>
               </div>
 
-              {disableDelete && (
+              {isOwnAccount && (
                 <p className="text-xs text-slate-500">
-                    No puedes eliminar tu propio usuario.
+                    No puedes deshabilitar tu propia cuenta.
                 </p>
               )}
           </div>

@@ -20,8 +20,7 @@ export default function Users() {
     const [roleFilter, setRoleFilter] = useState('all')
     const [editingUser, setEditingUser] = useState(null)
 
-    const [confirmOpen, setConfirmOpen] = useState(false)
-    const [selectedUserId, setSelectedUserId] = useState(null)
+    const [statusTarget, setStatusTarget] = useState(null)
 
     const fetchUsers = async () => {
         try {
@@ -130,38 +129,29 @@ export default function Users() {
         }
     }
 
-    const openDeleteConfirm = (userId) => {
-        setSelectedUserId(userId)
-        setConfirmOpen(true)
-    }
-
-    const closeDeleteConfirm = () => {
-        setConfirmOpen(false)
-        setSelectedUserId(null)
-    }
-
-    const confirmDeleteUser = async () => {
-        if (!selectedUserId) {
+    const confirmStatusChange = async () => {
+        if (!statusTarget || submitting) {
             return
         }
 
+        const {id, is_enabled} = statusTarget
+        setStatusTarget(null)
+        setSubmitting(true)
         setError('')
         setSuccess('')
 
         try {
-            await api.delete(`/users/${selectedUserId}`)
-            setSuccess('Usuario eliminado correctamente')
-
-            if (editingUser?.id === selectedUserId) {
-                setEditingUser(null)
-            }
-
-            closeDeleteConfirm()
-            await fetchUsers()
+            const {data} = await api.patch(`/users/${id}/status`, {is_enabled: !is_enabled})
+            setUsers((items) => items.map((user) =>
+                user.id === id ? {...user, is_enabled: data.user.is_enabled} : user
+            ))
+            setSuccess(data.message)
         }
         catch (err) {
-            setError(err.response?.data?.message || 'No se pudo eliminar el usuario')
-            closeDeleteConfirm()
+            setError(err.response?.data?.message || 'No se pudo cambiar el estado del usuario')
+        }
+        finally {
+            setSubmitting(false)
         }
     }
 
@@ -240,18 +230,21 @@ export default function Users() {
                         key={user.id}
                         user={user}
                         onEdit={setEditingUser}
-                        onDelete={openDeleteConfirm}
-                        disableDelete={currentUser?.id === user.id}
+                        onChangeStatus={setStatusTarget}
+                        isOwnAccount={currentUser?.id === user.id}
+                        submitting={submitting}
                       />
                     ))}
                 </div>
               )}
 
-              {confirmOpen && (
+              {statusTarget && (
                 <Confirm
-                  message="¿Seguro que deseas eliminar este usuario?"
-                  onConfirm={confirmDeleteUser}
-                  onCancel={closeDeleteConfirm}
+                  message={statusTarget.is_enabled
+                    ? `¿Deshabilitar la cuenta de ${statusTarget.name}? Se cerrarán sus sesiones activas.`
+                    : `¿Volver a habilitar la cuenta de ${statusTarget.name}?`}
+                  onConfirm={confirmStatusChange}
+                  onCancel={() => setStatusTarget(null)}
                 />
               )}
           </div>
