@@ -65,6 +65,7 @@ export default function DoctorCalendar({doctor, onClose}) {
               <li className="flex items-center gap-2"><span aria-hidden="true" className="h-3 w-3 rounded-sm border border-slate-300 bg-[#e9edf3]"/> Sin atención</li>
               <li className="flex items-center gap-2"><span aria-hidden="true" className="h-3 w-3 rounded-sm bg-[#9f1239]"/> Cita agendada</li>
           </ul>
+          <p className="mb-3 text-sm text-slate-600">Deja al menos 30 minutos entre el inicio de una cita marcada y el de una nueva.</p>
           <Alert type="error" message={error}/>
           <div role="status" className="mb-2 text-sm text-slate-600">{loading && 'Cargando citas…'}</div>
           <div className="doctor-calendar text-xs sm:text-sm [&_.fc-toolbar]:flex-wrap [&_.fc-toolbar]:gap-2 [&_.fc-toolbar-title]:text-base sm:[&_.fc-toolbar-title]:text-xl">

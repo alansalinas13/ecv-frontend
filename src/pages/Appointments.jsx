@@ -5,6 +5,7 @@ import AppointmentCard from '../components/appointments/AppointmentCard'
 import {useAuth} from '../context/useAuth'
 import Alert from '../components/ui/Alert'
 import Loader from '../components/ui/Loader'
+import Confirm from '../components/ui/Confirm'
 import {formatAvailableDays} from '../utils/doctorAvailability'
 
 export default function Appointments() {
@@ -21,6 +22,7 @@ export default function Appointments() {
 
     const [loading, setLoading] = useState(true)
     const [submitting, setSubmitting] = useState(false)
+    const [sameDayRequest, setSameDayRequest] = useState(null)
     const [changingStatusId, setChangingStatusId] = useState(null)
     const [error, setError] = useState('')
     const [success, setSuccess] = useState('')
@@ -69,14 +71,15 @@ export default function Appointments() {
         setForm((prev) => ({...prev, [name]: value}))
     }
 
-    const handleCreateAppointment = async (e) => {
-        e.preventDefault()
+    const createAppointment = async (payload) => {
+        if (submitting) return
         setSubmitting(true)
+        setSameDayRequest(null)
         setError('')
         setSuccess('')
 
         try {
-            await api.post('/appointments', form)
+            await api.post('/appointments', payload)
 
             setSuccess('Cita creada correctamente. Se notificó al doctor por correo.')
             setForm({
@@ -87,6 +90,11 @@ export default function Appointments() {
             await fetchAppointments()
         }
         catch (err) {
+            if (err.response?.status === 409 && err.response.data?.code === 'same_day_confirmation_required') {
+                setSameDayRequest(payload)
+                return
+            }
+
             const firstValidationError = err.response?.data?.errors
               ? Object.values(err.response.data.errors)[0]?.[0]
               : null
@@ -147,7 +155,10 @@ export default function Appointments() {
                 <div className="bg-white rounded-xl shadow-md p-6">
                     <h2 className="text-lg font-semibold mb-4">Agendar nueva cita</h2>
 
-                    <form onSubmit={handleCreateAppointment} className="grid md:grid-cols-2 gap-4">
+                    <form onSubmit={(event) => {
+                        event.preventDefault()
+                        createAppointment(form)
+                    }} className="grid md:grid-cols-2 gap-4">
                         <div>
                             <label htmlFor="appointment-doctor" className="block mb-1 text-sm font-medium text-slate-700">
                                 Doctor
@@ -272,6 +283,15 @@ export default function Appointments() {
 
               <Alert type="error" message={error}/>
               <Alert type="success" message={success}/>
+
+              {sameDayRequest && (
+                <Confirm
+                  message="Ya tienes una cita agendada ese día. Antes de continuar, asegúrate de que tendrás tiempo para llegar puntualmente a ambas citas."
+                  confirmLabel="Agendar otra cita"
+                  onConfirm={() => createAppointment({...sameDayRequest, confirm_same_day: true})}
+                  onCancel={() => setSameDayRequest(null)}
+                />
+              )}
 
               <div className="bg-white rounded-xl shadow-md p-6">
                   <h2 className="text-lg font-semibold mb-4">Listado de citas</h2>
