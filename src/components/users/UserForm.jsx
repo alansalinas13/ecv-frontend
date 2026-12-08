@@ -128,11 +128,17 @@ export default function UserForm({
                 id={formId + '-password'}
                 type="password"
                 name="password"
+                autoComplete="new-password"
+                aria-describedby={formId + '-password-help'}
+                minLength={8}
                 value={form.password}
                 onChange={handleChange}
                 className="w-full border rounded-lg px-3 py-2"
                 required={!isEditing}
               />
+              <p id={formId + '-password-help'} className="mt-1 text-sm text-slate-600">
+                  Mínimo 8 caracteres, con una mayúscula, una minúscula, un número y un carácter especial.
+              </p>
           </div>
 
           <div>
@@ -143,6 +149,7 @@ export default function UserForm({
                 id={formId + '-password-confirmation'}
                 type="password"
                 name="password_confirmation"
+                autoComplete="new-password"
                 value={form.password_confirmation}
                 onChange={handleChange}
                 className="w-full border rounded-lg px-3 py-2"

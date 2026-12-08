@@ -86,15 +86,22 @@ export default function Register() {
                   </div>
 
                   <div>
-                      <label className="block mb-1 text-sm">Contraseña</label>
+                      <label htmlFor="register-password" className="block mb-1 text-sm">Contraseña</label>
                       <input
+                        id="register-password"
                         type="password"
                         name="password"
+                        autoComplete="new-password"
+                        aria-describedby="register-password-help"
+                        minLength={8}
                         value={form.password}
                         onChange={handleChange}
                         className="w-full border rounded-lg px-3 py-2"
                         required
                       />
+                      <p id="register-password-help" className="mt-1 text-sm text-slate-600">
+                          Mínimo 8 caracteres, con una mayúscula, una minúscula, un número y un carácter especial.
+                      </p>
                   </div>
 
                   <div>
@@ -102,6 +109,7 @@ export default function Register() {
                       <input
                         type="password"
                         name="password_confirmation"
+                        autoComplete="new-password"
                         value={form.password_confirmation}
                         onChange={handleChange}
                         className="w-full border rounded-lg px-3 py-2"
