@@ -6,6 +6,7 @@
 }
 
 .doctor-calendar .fc .fc-daygrid-day.doctor-calendar-closed,
+.doctor-calendar[data-paused="true"] .fc .fc-timegrid-col[data-date],
 .doctor-calendar .fc .fc-timegrid-col .fc-non-business {
     background-color: #e9edf3;
 }

@@ -20,6 +20,9 @@ export default function DoctorCard({
                     className="inline-block bg-blue-100 text-blue-700 text-xs font-medium px-2 py-1 rounded-full mt-2">
                       Doctor
                   </div>
+                  {doctor.user?.is_enabled === false && (
+                    <p className="mt-2 text-sm font-medium text-amber-800">Sin nuevas reservas</p>
+                  )}
               </div>
 
               <p className="text-sm text-slate-500">

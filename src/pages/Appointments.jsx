@@ -63,7 +63,7 @@ export default function Appointments() {
 
     const fetchDoctors = async () => {
         try {
-            const response = await api.get('/doctors')
+            const response = await api.get('/doctors', {params: {bookable: 1}})
             setDoctors(response.data)
         }
         catch {
@@ -120,6 +120,12 @@ export default function Appointments() {
             if (err.response?.status === 409 && err.response.data?.code === 'same_day_confirmation_required') {
                 setSameDayRequest(payload)
                 return
+            }
+
+            if (err.response?.data?.code === 'doctor_unavailable') {
+                setForm(previous => ({...previous, doctor_id: ''}))
+                setDoctors(previous => previous.filter(doctor => String(doctor.id) !== String(payload.doctor_id)))
+                await fetchDoctors()
             }
 
             const firstValidationError = err.response?.data?.errors
