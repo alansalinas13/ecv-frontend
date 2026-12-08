@@ -75,10 +75,13 @@ export default function Register() {
                   </div>
 
                   <div>
-                      <label className="block mb-1 text-sm">Teléfono</label>
+                      <label htmlFor="register-phone" className="block mb-1 text-sm">Teléfono</label>
                       <input
-                        type="text"
+                        id="register-phone"
+                        type="tel"
                         name="phone"
+                        autoComplete="tel"
+                        placeholder="Ej. 0981 123 456"
                         value={form.phone}
                         onChange={handleChange}
                         className="w-full border rounded-lg px-3 py-2"

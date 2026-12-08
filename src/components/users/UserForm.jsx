@@ -92,8 +92,10 @@ export default function UserForm({
               </label>
               <input
                 id={formId + '-phone'}
-                type="text"
+                type="tel"
                 name="phone"
+                autoComplete="tel"
+                placeholder="Ej. 0981 123 456"
                 value={form.phone}
                 onChange={handleChange}
                 className="w-full border rounded-lg px-3 py-2"
