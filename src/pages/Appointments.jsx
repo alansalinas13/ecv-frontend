@@ -8,6 +8,19 @@ import Loader from '../components/ui/Loader'
 import Confirm from '../components/ui/Confirm'
 import {formatAvailableDays} from '../utils/doctorAvailability'
 
+const doctorSchedule = (doctor) => doctor.start_time && doctor.end_time
+    ? `${doctor.start_time.slice(0, 5)} a ${doctor.end_time.slice(0, 5)}`
+    : 'Horario sin definir'
+
+function matchesDoctorFilters(doctor, {hospital, from, to}) {
+    if (hospital && String(doctor.hospital_id) !== hospital) return false
+    if (!from && !to) return true
+    if (!doctor.start_time || !doctor.end_time) return false
+
+    return doctor.start_time.slice(0, 5) <= (to || from) &&
+        doctor.end_time.slice(0, 5) >= (from || to)
+}
+
 export default function Appointments() {
     const {user} = useAuth()
 
@@ -19,6 +32,7 @@ export default function Appointments() {
     })
 
     const [statusFilter, setStatusFilter] = useState('all')
+    const [doctorFilters, setDoctorFilters] = useState({hospital: '', from: '', to: ''})
 
     const [loading, setLoading] = useState(true)
     const [submitting, setSubmitting] = useState(false)
@@ -30,6 +44,11 @@ export default function Appointments() {
     const isUser = user?.role === 3
     const isDoctor = user?.role === 2
     const selectedDoctor = doctors.find((doctor) => String(doctor.id) === form.doctor_id)
+    const hospitals = [...new Map(doctors.filter(doctor => doctor.hospital).map(doctor =>
+        [doctor.hospital_id, doctor.hospital.name]
+    ))].sort(([, nameA], [, nameB]) => nameA.localeCompare(nameB))
+    const invalidRange = doctorFilters.from && doctorFilters.to && doctorFilters.from > doctorFilters.to
+    const filteredDoctors = invalidRange ? [] : doctors.filter(doctor => matchesDoctorFilters(doctor, doctorFilters))
 
     const fetchAppointments = async () => {
         try {
@@ -69,6 +88,14 @@ export default function Appointments() {
     const handleChange = (e) => {
         const {name, value} = e.target
         setForm((prev) => ({...prev, [name]: value}))
+    }
+
+    const handleDoctorFilterChange = ({target: {name, value}}) => {
+        const filters = {...doctorFilters, [name]: value}
+        setDoctorFilters(filters)
+        if (selectedDoctor && !matchesDoctorFilters(selectedDoctor, filters)) {
+            setForm(previous => ({...previous, doctor_id: ''}))
+        }
     }
 
     const createAppointment = async (payload) => {
@@ -160,6 +187,34 @@ export default function Appointments() {
                         createAppointment(form)
                     }} className="grid md:grid-cols-2 gap-4">
                         <div>
+                            <label htmlFor="appointment-hospital" className="block mb-1 text-sm font-medium text-slate-700">
+                                Hospital
+                            </label>
+                            <select id="appointment-hospital" name="hospital" value={doctorFilters.hospital}
+                                    onChange={handleDoctorFilterChange} className="w-full border rounded-lg px-3 py-2">
+                                <option value="">Todos los hospitales</option>
+                                {hospitals.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+                            </select>
+                        </div>
+
+                        <fieldset className="min-w-0">
+                            <legend className="mb-1 text-sm font-medium text-slate-700">Horario de atención</legend>
+                            <div className="grid grid-cols-2 gap-2">
+                                <label className="min-w-0 text-sm text-slate-600">
+                                    Desde
+                                    <input type="time" name="from" value={doctorFilters.from}
+                                           onChange={handleDoctorFilterChange} className="block w-full min-w-0 border rounded-lg px-2 py-2"/>
+                                </label>
+                                <label className="min-w-0 text-sm text-slate-600">
+                                    Hasta
+                                    <input type="time" name="to" value={doctorFilters.to}
+                                           onChange={handleDoctorFilterChange} className="block w-full min-w-0 border rounded-lg px-2 py-2"/>
+                                </label>
+                            </div>
+                            {invalidRange && <p role="alert" className="mt-2 text-sm text-red-700">La hora Hasta debe ser igual o posterior a Desde.</p>}
+                        </fieldset>
+
+                        <div>
                             <label htmlFor="appointment-doctor" className="block mb-1 text-sm font-medium text-slate-700">
                                 Doctor
                             </label>
@@ -172,16 +227,20 @@ export default function Appointments() {
                               required
                             >
                                 <option value="">Selecciona un doctor</option>
-                                {doctors.map((doctor) => (
+                                {filteredDoctors.map((doctor) => (
                                   <option key={doctor.id} value={doctor.id}>
-                                      {doctor.user?.name} - {doctor.specialty} - {doctor.hospital?.name || 'Sin hospital'} - {doctor.city?.name || 'Sin ciudad'} - {doctor.start_time && doctor.end_time ? `${doctor.start_time} a ${doctor.end_time}` : 'Sin horario'}
+                                      {doctor.user?.name}
                                   </option>
                                 ))}
                             </select>
+                            {!loading && !invalidRange && filteredDoctors.length === 0 && (
+                              <p className="mt-2 text-sm text-slate-600">No hay doctores para los filtros seleccionados.</p>
+                            )}
                             {selectedDoctor && (
-                              <p className="mt-2 text-sm text-slate-600">
-                                  Días de atención: {formatAvailableDays(selectedDoctor.available_days)}
-                              </p>
+                              <div className="mt-2 space-y-1 text-sm text-slate-600">
+                                  <p>{selectedDoctor.specialty} · {selectedDoctor.hospital?.name || 'Sin hospital'}</p>
+                                  <p>{formatAvailableDays(selectedDoctor.available_days)} · {doctorSchedule(selectedDoctor)}</p>
+                              </div>
                             )}
                         </div>
 
@@ -203,7 +262,7 @@ export default function Appointments() {
                         <div className="md:col-span-2">
                             <button
                               type="submit"
-                              disabled={submitting}
+                              disabled={submitting || filteredDoctors.length === 0}
                               className="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-lg disabled:opacity-50"
                             >
                                 {submitting ? 'Guardando...' : 'Agendar cita'}
