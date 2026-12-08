@@ -8,6 +8,7 @@ Proyecto académico de Ingeniería Informática, orientación cardiovascular. Pr
 - Cada cambio debe preservar permisos por rol y propiedad, compatibilidad API y manejo de fallos. La IA no es diagnóstico; no inventar resultados clínicos ni evidencia de tesis.
 - Utilizar las skills pertinentes en `.agents/skills/`. Consultar el contrato funcional para cambios de módulo. Usar `$ecv-verificacion` al terminar cambios de código y `$ecv-documentacion` para documentación o evidencia.
 - Entregar resumen, archivos cambiados, decisiones, pruebas realmente ejecutadas con resultado, pruebas pendientes y riesgos. Para un cambio cruzado, identificar contrato y coordinación con el otro repositorio; no simular que se editó un repo inaccesible.
+- Para cambios cruzados que deban reflejarse en la tesis, actualizar el resumen compartido en `../ecv-backend/docs/tesis/09_RESUMEN_PARA_LA_TESIS.md`.
 
 ## Frontend
 React/Vite, Axios, Tailwind, mapa React Leaflet según historial; confirmar package.json. Arranque `npm run dev`, build `npm run build`. Inspeccionar router, AuthContext, cliente Axios, páginas y componentes existentes. Reutilizar AppLayout, Alert, Loader, Confirm y ExpandableText si existen. No confiar en UI como autorización: tratar 401/403/422/409/5xx conforme a contrato. Mantener accesibilidad, responsive, UTF-8, estados de carga/error/vacío, confirmación de eliminación y prevenir envíos dobles. No exponer secretos en VITE_* ni renderizar HTML de IA/foro sin sanitización. Usar `$ecv-acceso`, `$ecv-agenda`, `$ecv-ia`, `$ecv-foro` según tarea.

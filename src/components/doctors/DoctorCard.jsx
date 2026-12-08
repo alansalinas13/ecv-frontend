@@ -6,6 +6,7 @@ export default function DoctorCard({
     canDelete = false,
     onEdit,
     onDelete,
+    onViewCalendar,
 }) {
     return (
       <div className="bg-white rounded-xl shadow-md p-5 border border-slate-200">
@@ -66,8 +67,14 @@ export default function DoctorCard({
                   </p>
               </div>
 
-              {(canEdit || canDelete) && (
-                <div className="flex flex-wrap gap-2 pt-2">
+              <div className="flex flex-wrap gap-2 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => onViewCalendar(doctor)}
+                      className="rounded-lg bg-blue-700 px-3 py-2 text-sm text-white hover:bg-blue-800"
+                    >
+                        Ver disponibilidad
+                    </button>
                     {canEdit && (
                       <button
                         type="button"
@@ -87,8 +94,7 @@ export default function DoctorCard({
                           Eliminar
                       </button>
                     )}
-                </div>
-              )}
+              </div>
           </div>
       </div>
     )

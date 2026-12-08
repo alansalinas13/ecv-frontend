@@ -1,1 +1,17 @@
 @import "tailwindcss";
+
+.doctor-calendar .fc .fc-daygrid-day.doctor-calendar-working,
+.doctor-calendar .fc .fc-timegrid-col[data-date] {
+    background-color: #eaf5ee;
+}
+
+.doctor-calendar .fc .fc-daygrid-day.doctor-calendar-closed,
+.doctor-calendar .fc .fc-timegrid-col .fc-non-business {
+    background-color: #e9edf3;
+}
+
+.doctor-calendar .fc .fc-day-today .fc-daygrid-day-number,
+.doctor-calendar .fc .fc-day-today .fc-col-header-cell-cushion {
+    font-weight: 700;
+    text-decoration: underline;
+}

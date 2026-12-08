@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import api from '../api/axios'
 import AppLayout from '../components/layout/AppLayout'
 import DoctorCard from '../components/doctors/DoctorCard'
+import DoctorCalendar from '../components/doctors/DoctorCalendar'
 import DoctorForm from '../components/doctors/DoctorForm'
 import Alert from '../components/ui/Alert'
 import Loader from '../components/ui/Loader'
@@ -26,6 +27,7 @@ export default function Doctors() {
     const [cityFilter, setCityFilter] = useState('all')
     const [sortBy, setSortBy] = useState('name')
     const [editingDoctor, setEditingDoctor] = useState(null)
+    const [calendarDoctor, setCalendarDoctor] = useState(null)
 
     const [confirmOpen, setConfirmOpen] = useState(false)
     const [selectedDoctorId, setSelectedDoctorId] = useState(null)
@@ -337,9 +339,14 @@ export default function Doctors() {
                         canDelete={canDeleteDoctor()}
                         onEdit={setEditingDoctor}
                         onDelete={openDeleteConfirm}
+                        onViewCalendar={setCalendarDoctor}
                       />
                     ))}
                 </div>
+              )}
+
+              {calendarDoctor && (
+                <DoctorCalendar doctor={calendarDoctor} onClose={() => setCalendarDoctor(null)}/>
               )}
 
               {confirmOpen && (
